@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slidev 新手提示词套用手册</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #5e6a7f;
+      --line: #d9e2ef;
+      --brand: #1f5fbf;
+      --brand-dark: #153f82;
+      --brand-soft: #eaf2ff;
+      --green: #0f766e;
+      --amber: #a8550d;
+      --red: #b42318;
+      --code-bg: #101828;
+      --code-ink: #f8fafc;
+      --shadow: 0 16px 42px rgba(23, 32, 51, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, #eaf2ff 0, rgba(234, 242, 255, 0) 360px),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.72 "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 30px auto 64px;
+    }
+
+    .hero, .card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 34px;
+      border-radius: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: 42px;
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    p { margin: 8px 0 0; }
+    ul, ol { margin: 10px 0 0 22px; padding: 0; }
+    li { margin: 5px 0; }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #edf2f7;
+      color: #1f2a44;
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: .92em;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5fb;
+      font-weight: 750;
+      color: #243249;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .lead {
+      max-width: 940px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 0;
+    }
+
+    .nav a {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card {
+      grid-column: span 12;
+      padding: 24px;
+      border-radius: 14px;
+    }
+
+    .half { grid-column: span 6; }
+    .third { grid-column: span 4; }
+    .two-third { grid-column: span 8; }
+
+    .hint, .warn {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+
+    .hint {
+      border-left: 4px solid var(--green);
+      background: #ecfdf5;
+      color: #134e4a;
+    }
+
+    .warn {
+      border-left: 4px solid var(--amber);
+      background: #fff7ed;
+      color: #7c2d12;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 4px 9px;
+      border: 1px solid #c8d5ea;
+      border-radius: 999px;
+      background: #f8fbff;
+      color: #30435f;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .prompt {
+      position: relative;
+      margin-top: 14px;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+
+    .prompt-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+      background: #172033;
+      color: #dbeafe;
+      font-weight: 750;
+      font-size: 14px;
+    }
+
+    .prompt-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .copy, .reset {
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      padding: 5px 9px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .reset {
+      background: rgba(255, 255, 255, .03);
+      color: #dbeafe;
+    }
+
+    .copy:hover, .reset:hover { background: rgba(255, 255, 255, .16); }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow: auto;
+      white-space: pre-wrap;
+      color: var(--code-ink);
+      font: 13.5px/1.65 "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+
+    pre[contenteditable="true"] {
+      min-height: 160px;
+      outline: none;
+      caret-color: #93c5fd;
+      border-top: 1px solid transparent;
+    }
+
+    pre[contenteditable="true"]:focus {
+      background: #0b1220;
+      border-top-color: rgba(147, 197, 253, .45);
+      box-shadow: inset 0 0 0 2px rgba(147, 197, 253, .18);
+    }
+
+    .edit-note {
+      margin: 0;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      background: #111a2c;
+      color: #b9c7dc;
+      font-size: 13px;
+    }
+
+    .small { color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .half, .third, .two-third { grid-column: span 12; }
+      h1 { font-size: 32px; }
+      .hero, .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">Slidev Chinese Prompt Pack</span>
+      <h1>Slidev 新手提示词套用手册：语文演讲优化版</h1>
+      <p class="lead">
+        这份手册适合把“课程演讲、语文课展示、诗文赏析、名著导读、文化主题演讲”做成可运行的 Slidev 项目。
+        它会避免把语文演讲做成旅游攻略或资料堆砌，重点放在文本细读、意象分析、情感线索、演讲逻辑、朗读节奏和课堂互动。
+      </p>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#how">使用思路</a>
+        <a href="#chinese">语文演讲提示词</a>
+        <a href="#resources">图片资源</a>
+        <a href="#theme">国内稳定主题</a>
+        <a href="#structure">项目结构</a>
+        <a href="#scenes">专项增强</a>
+        <a href="#check">验收提示词</a>
+      </nav>
+    </section>
+
+    <section class="grid" id="how">
+      <article class="card two-third">
+        <h2>使用思路</h2>
+        <ol>
+          <li>先判断演讲是不是“语文场景”：如果要讲诗词、散文、小说、文言文、文化意象或阅读分享，就优先使用本页的“语文演讲专用提示词”。</li>
+          <li>把变量填清楚：篇目、作者、年级、中心观点、演讲时长、页数、已有素材、希望的课堂活动、封面作者署名。</li>
+          <li>要求 Slidev 使用本地相对路径资源，不依赖远程字体、远程图片、外部脚本。</li>
+          <li>如果需要图片，先从免费图片资源下载到工作间文件夹内的 <code>public/images/</code>，页面里只引用本地路径。</li>
+          <li>强制控制屏幕可读性：任何标题、正文、图表、图片说明都不能溢出演示画面，宁可拆页也不要塞满一页。</li>
+          <li>封面必须使用官方模板/主题的动态首页，网络检索并下载到本地的真实图片作为全屏背景，并显示作者署名。</li>
+          <li>每页右下角必须显示页码，封面页也要显示。</li>
+          <li>生成后再用“验收提示词”检查内容是否像语文演讲，而不是景点清单、百科介绍或空泛鸡汤。</li>
+        </ol>
+        <div class="hint">
+          语文演讲的关键不是“信息多”，而是“观点清、文本准、证据足、表达有节奏”。Slidev 页面应服务演讲，而不是替演讲者把所有稿子塞上屏幕。
+        </div>
+      </article>
+
+      <aside class="card third">
+        <h2>推荐技能组合</h2>
+        <div class="tag-list">
+          <span class="tag">slidev-cn</span>
+          <span class="tag">slidev-quick-start</span>
+          <span class="tag">slidev-project-structure</span>
+          <span class="tag">slidev-syntax-guide</span>
+          <span class="tag">slidev-layouts</span>
+          <span class="tag">slidev-styling</span>
+          <span class="tag">slidev-themes</span>
+          <span class="tag">slidev-components</span>
+          <span class="tag">slidev-click-animations</span>
+          <span class="tag">slidev-mermaid</span>
+          <span class="tag">slidev-presenter-mode</span>
+          <span class="tag">slidev-export</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid" id="chinese">
+      <article class="card">
+        <h2>语文演讲专用提示词：比普通“旅游/介绍类”更适合课堂表达</h2>
+        <p>适合主题如“扬州旅游”“江南文化”“《登高》赏析”“《红楼梦》人物导读”“鲁迅作品阅读分享”。如果主题看起来像旅游，也要改成语文表达：从诗词、意象、文本、文化记忆入手。</p>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>语文演讲完整项目生成提示词</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>请使用本地 Slidev 相关 skills 完成这项任务，优先触发 slidev-cn，并按需结合 slidev-quick-start、slidev-project-structure、slidev-syntax-guide、slidev-layouts、slidev-styling、slidev-themes、slidev-components、slidev-click-animations、slidev-mermaid、slidev-presenter-mode、slidev-export。
+
+我的任务不是做旅游攻略，也不是做百科介绍，而是做一个适合语文课堂/语文演讲的 Slidev 演示。
+
+基础信息：
+- 演讲主题：{{主题，例如“烟花三月下扬州：诗词中的城市想象”}}
+- 对应篇目/文本：{{篇目、诗词、文章、名著片段；没有就写“请围绕主题选择合适文本线索”}}
+- 作者/时代背景：{{作者、朝代、文学流派、文化背景}}
+- 受众：{{年级/班级/老师/比赛评委}}
+- 演讲时长：{{例如 8 分钟、10 分钟、15 分钟}}
+- 目标页数：{{例如 12、16、20}}
+- 使用场景：{{语文课前演讲/课堂展示/读书分享/综合实践汇报/比赛演讲}}
+- 视觉风格：{{古典雅致/书卷气/水墨留白/宋韵/校园清爽}}
+- 已有素材：{{讲稿、课文、照片、参考资料、图片目录；没有就写“无”}}
+- 交付物：{{可运行 Slidev 项目/可放入 page 文件夹的项目/PDF/PPTX}}
+
+内容目标：
+1. 请把主题转化为明确的语文中心观点，不要只罗列景点、人物或资料。
+2. 每一页都要围绕“观点 - 文本证据 - 表达效果 - 课堂启发”组织。
+3. 至少包含以下页面类型：
+   - 封面页：标题要有文学感，不要像旅游海报标题。
+   - 导入页：用一个问题、诗句或文本片段引出主题。
+   - 文本依据页：引用短句或关键词，不要大段照搬原文。
+   - 意象分析页：分析景物、色彩、声音、动作、空间等意象。
+   - 情感线索页：说明作者/人物/叙述者情感如何变化。
+   - 表达方法页：讲修辞、对比、铺垫、白描、虚实结合、借景抒情等。
+   - 文化延展页：把文本与城市、时代、民俗或审美联系起来。
+   - 课堂互动页：设计一个 30 秒到 1 分钟的小问题或朗读任务。
+   - 结构化图表页：用 Mermaid 或表格梳理“文本线索 -> 意象 -> 情感 -> 主旨”。
+   - 总结页：用 3 句话收束观点。
+   - Q&A 或结束页。
+4. 讲者备注必须写成讲解提示词：提醒讲什么、何处停顿、哪里提问、哪里朗读。不要写成逐字稿。
+5. 合理使用 v-click / v-clicks / v-after，让文本证据、分析结论、互动问题逐步出现。
+6. 如果涉及诗词、文言文或名著，请保留必要原句，但控制引用长度，并给出白话解释和表达效果。
+7. 如果主题是“扬州旅游”这类容易跑偏的题目，请把它改写成语文演讲路线，例如：
+   - “烟花三月下扬州：诗词中的城市想象”
+   - “从一座城读懂诗人的审美”
+   - “扬州为什么总在诗里出现”
+   页面重点放在诗句、意象、文化记忆和语言表达上，不要做成景点攻略。
+
+强力视觉约束：
+1. 所有页面必须适配 16:9 演示屏幕，任何文本、图片、图表、代码块、备注可见内容都不得超出幻灯片可视区域。
+2. 如果一页内容可能放不下，必须主动拆成多页、改成图文结构、缩短文案或改用 v-clicks 分步展示；不得通过极小字号硬塞。
+3. 正文每页原则上不超过 5 条短要点；长句必须压缩为关键词、短句、图表或讲者备注。
+4. 标题、正文、图片说明、卡片文字、Mermaid/PlantUML 节点文字都要考虑投影阅读距离，避免文字被裁切、重叠或展示不全。
+5. 优先使用图片、图表、时间线、意象关系图、文本细读卡片表达，不要用大段文字铺满页面。
+
+封面与图片硬约束：
+1. 第一页绝对不能是空白页、纯灰页、纯色页或只有角落小标题的页面。
+2. 第一页必须使用 Slidev 官方模板/官方主题提供的动态首页能力：优先使用当前主题内置的 cover / intro / center 等官方封面布局，并保留或复刻官方模板首页的动态背景、进入动画或装饰动效；如果所选主题没有动态封面，请在 layouts/ 中创建 DynamicCover.vue，用 CSS animation 实现轻量动态首页。
+3. 第一页封面必须从网络免费图片资源中检索并下载一张真实图片作为全屏背景，保存到 工作间文件夹/public/images/，不得使用渐变、纯色、SVG 占位图或空背景替代。
+4. 封面标题必须足够醒目、足够大，和用户要求的主题/风格一致；标题要压在图片上但必须清晰可读，必要时使用半透明遮罩或文字阴影。
+5. 第一页封面必须显示作者署名，例如“作者：{{姓名/班级/小组}}”；如果用户未提供作者，请使用“作者：{{你的姓名或小组名}}”作为明确可替换文本，不得省略署名。
+6. 每一页右下角必须显示页码，格式建议为 “当前页 / 总页数” 或 “当前页”，颜色低调但清晰；封面页也要有页码，不能被背景图遮挡。
+7. 整套 Slidev PPT 使用的图片不得少于 12 张，且每张都必须是从网络资源检索并下载到本地的真实图片。
+8. 不得使用占位符图片、空白图片、虚构文件名、虚构 URL、远程直链或“待替换图片”糊弄完成。
+9. 尽可能用图片代替文字表达：背景氛围、文本意象、作者时代、城市空间、文物纹样、书页质感、课堂互动提示等都应优先用图片或图文卡片呈现。
+
+工程要求：
+1. 必须先创建一个“工作间文件夹”，再把本次 Slidev 工程文件全部放入该文件夹，不要把工程文件散落在根目录。
+2. 工作间文件夹必须放在 page/ 下，并按 `NN-中文名称` 命名，`NN` 是两位递增序号，中文名称根据用户主题提炼，简短、可读、避免特殊符号。
+   - 创建前必须扫描 page/ 下已有一级文件夹，读取形如 `01-中文名称`、`02-中文名称` 的编号，取最大编号后递增；如果没有已编号文件夹，则从 `01` 开始。
+   - 示例：已有 `page/01-扬州诗词城市想象/`，新主题“《故都的秋》景物描写赏析” -> `page/02-故都的秋景物赏析/`。
+   - 示例：已有最大编号为 `09`，新主题“鲁迅作品中的看客意象” -> `page/10-鲁迅看客意象/`。
+   - 入口必须为 `page/NN-中文名称/slides.md`。
+3. 在工作间文件夹中生成完整 Slidev 项目，不要只给大纲。
+4. slides.md 作为主入口，使用 src: 引入 pages/ 中的页面。
+5. package.json 包含 dev、build、export、export:pdf、export:pptx 脚本。
+6. 目录至少包含 public/images/、public/logos/、components/、layouts/、pages/、styles/、setup/、snippets/、docs/。
+7. 至少 1 个自定义 Vue 组件，例如 QuoteCard、TextLens、SectionHeader、Timeline。
+8. 至少 1 个自定义 layout，用于章节页或文本赏析页。
+9. styles/index.css 统一中文字体、标题、页脚、卡片、引用块、图表尺寸。
+10. frontmatter 必须中文友好：
+   - htmlAttrs.lang: zh-CN
+   - fonts.provider: none
+   - 中文 sans/serif/mono 字体族
+   - lineNumbers、transition、drawings、exportFilename
+11. 优先使用本地相对路径资源，不依赖远程字体、远程图片或外部脚本。
+12. 必须实现全局右下角页码。可以用 Slidev 内置页码能力、全局样式或自定义 global layer，但要保证所有页面可见且不遮挡正文。
+13. 必须检查并清理空白页：如果发现某一页只有分隔符、样式引入或无可见内容，例如 “--- / &lt;style src="./styles/index.css"&gt;&lt;/style&gt; / ---”，必须删除该页，或用 Slidev 支持的方式隐藏该页，不得让它出现在演示中。
+14. 特别检查 slides.md 顶部 frontmatter：不要让全局配置单独成为第 1 页空白配置页。若顶部 frontmatter 后面紧接着单独的 “--- / src: ./pages/01-cover.md / ---”，应把首个 src 合并进顶部 frontmatter，例如在全局配置中直接写 `src: ./pages/01-cover.md`，让配置页同时成为封面页。
+15. 写 docs/README.md，告诉新手如何安装依赖、预览、导出和替换图片。
+
+图片与素材要求：
+- 必须使用真实存在、可打开、已下载到工作间文件夹内的图片；不可使用占位符、空图片、虚构文件名、虚假图片 URL 或假装已经存在的照片。
+- 图片必须从下方“免费图片资源与许可说明来源”中列出的资源网站检索、下载，并保存到 工作间文件夹/public/images/；slides.md 和 pages/ 只能引用这些本地相对路径图片。
+- 全 deck 至少使用 12 张真实网络图片；封面图计入其中，但不能只靠封面图或少量重复图片凑数。
+- 第一页封面图必须是网络下载的真实图片全屏背景，图片要和主题、受众、语文表达风格匹配，标题必须大而醒目且不被背景干扰。
+- 每张图片都必须在实际页面中承担表达功能；优先用图片呈现意象、空间、时代、氛围、物象、文物、书页、人物或关系，不要用大段文字替代。
+- 如果因为网络、授权或检索结果原因无法取得合适图片，不要用占位图替代，也不要编造来源；请改用已经存在的本地可用图片，或明确报告该图片约束未完成及原因。
+- README 里要列出实际已使用图片的本地路径、用途、来源网站和替换方法，不要只写搜索建议。
+- 图片必须服务语文表达：意象、时代背景、地图关系、书页质感、人物/场景氛围；不要堆装饰图。
+- 必须在 docs/image-sources.md 中写入“参考资源说明来源”和“素材记录表”，让用户无需二次追问即可继续找图、换图、标注来源。
+- docs/image-sources.md 至少包含以下免费图片资源与许可说明来源：
+  1. Wikimedia Commons: https://commons.wikimedia.org/wiki/Commons:First_steps/Reuse/en
+  2. Openverse: https://docs.openverse.org/api/reference/made_with_ov.html
+  3. Unsplash License: https://unsplash.com/license
+  4. Pexels License: https://www.pexels.com/license/
+  5. Pixabay FAQ / Content License: https://pixabay.com/service/faq/
+  6. The Met Open Access: https://www.metmuseum.org/hubs/open-access
+  7. Smithsonian Open Access: https://www.si.edu/openaccess
+- 每个推荐图片位都要给出：页面、用途、检索关键词、推荐网站、建议文件名、来源 URL、作者/机构、许可证、下载日期、备注。
+- 每一行素材记录必须对应一个实际存在于 工作间文件夹/public/images/ 的本地文件；文件名、来源 URL、许可证与幻灯片引用路径要能互相核对。
+
+完成后请验证：
+- 检查 package.json 脚本、slides.md 入口、目录结构、页面语法。
+- 检查第一页是否不是空白页：必须有官方模板/主题风格的动态封面、全屏真实背景图、醒目标题、作者署名和右下角页码。
+- 检查 slides.md 顶部 frontmatter 是否已合并首个封面 src；不得出现“全局配置 frontmatter 单独占 1 页 + 后面 01-cover.md 再占 1 页”的结构。
+- 检查所有页面右下角是否都有页码，且没有被图片、文字或图表遮挡。
+- 检查所有界面代码能否正常运行：如果环境允许，先运行 npm run build，再启动预览或 dev server 打开关键页面，确认封面、目录、正文、组件、图表、页码、图片都能正常渲染。
+- 必须做一次截图级视觉 QA：如果环境允许，请导出 PNG 或使用浏览器截图生成全页截图，检查截图数量是否等于目标页数，页码是否连续，不能只检查 Markdown 源码。
+- 逐张检查截图：不得出现底部内容被裁切、页码压住正文、标题/卡片/图片重叠、图片黑边严重、正文挤成竖排、页面缺失、空白页、纯错误页。
+- 特别检查第一个容易出错的图表页：Mermaid/PlantUML 节点里不要使用可能导致运行时错误的 HTML 标签，例如 `&lt;br/&gt;`；如果导出中出现 “An error occurred on this slide”，必须改成稳定 Mermaid 语法、表格或结构化 HTML 卡片。
+- 如果导出截图中所有页码都显示为 `1 / 总页数`，说明全局页码读取了当前路由而不是每页上下文；请改成每个 layout 内渲染的 PageNo 组件，优先使用 `useSlideContext()` 中的 `$page` 和 `$nav.total`，不要交付错误页码。
+- 如果图文页底部分析卡被裁切，请优先降低 layout 图片高度、页面 padding、标题字号、QuoteCard/分析卡高度，或把四格分析改成一行短卡/拆页；不得只把字号缩到无法投影阅读。
+- 如果图片有黑边、构图不当或过于旅游化，请用 `object-fit`、`object-position`、局部裁切类修复，必要时替换为更服务文本意象的真实本地图片，并同步更新 docs/image-sources.md。
+- 禁止异常 HTML 代码出现在未要求的可见内容里，例如页面直接显示 `&lt;div&gt;`、`&lt;style&gt;`、`&lt;script&gt;`、`&lt;template&gt;`、`&lt;/section&gt;` 等源码片段；除非用户明确要求展示 HTML/代码教学，否则一旦发现必须立即修复。
+- 如果存在 HTML 代码异常、Vue 组件未渲染、标签被当成正文显示、样式标签露出、页面控制台报错或构建报错，必须先修复后再交付。
+- 最后报告：创建/修改的文件、使用的 Slidev skill 能力、如何预览、如何导出、仍需替换的素材位。</pre>
+        </div>
+      </article>
+
+      <article class="card half">
+        <h2>语文演讲变量表</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>变量</th>
+              <th>填写建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>{{主题}}</code></td><td>不要只写“扬州旅游”，建议写成“诗词中的扬州意象”“从《故都的秋》看景物描写”等。</td></tr>
+            <tr><td><code>{{作者署名}}</code></td><td>填写姓名、班级、小组或课程信息，用于第一页封面，例如“作者：高一 3 班 张三”。</td></tr>
+            <tr><td><code>{{中心观点}}</code></td><td>一句话说明你要证明什么，例如“扬州在诗词中不是地点，而是一种风雅想象”。</td></tr>
+            <tr><td><code>{{文本证据}}</code></td><td>列 2 到 5 条短句、关键词或段落位置，避免整篇贴上屏幕。</td></tr>
+            <tr><td><code>{{课堂互动}}</code></td><td>朗读、补全诗句、比较两个句子、找意象、说感受。</td></tr>
+            <tr><td><code>{{视觉风格}}</code></td><td>书卷气、水墨留白、宋韵、校园清爽，尽量不要写“炫酷”。</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card half">
+        <h2>把普通主题改成语文主题</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>原主题</th>
+              <th>更适合语文演讲的写法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>扬州旅游</td><td>烟花三月下扬州：诗词中的城市想象</td></tr>
+            <tr><td>苏州园林介绍</td><td>从“移步换景”看中国园林的语言秩序</td></tr>
+            <tr><td>鲁迅人物介绍</td><td>从“看客”意象理解鲁迅的批判锋芒</td></tr>
+            <tr><td>红楼梦分享</td><td>从一个细节读懂人物命运的伏笔</td></tr>
+            <tr><td>家乡文化</td><td>家乡地名、方言与记忆：我如何读懂一座城</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section class="grid" id="resources">
+      <article class="card">
+        <h2>免费图片资源网站：建议下载到本地再引用</h2>
+        <p>这些网站适合找背景图、文物图、自然景观、城市氛围图或公开馆藏图。课堂展示通常风险较低，但仍建议保留来源链接、作者、许可证信息。</p>
+        <table>
+          <thead>
+            <tr>
+              <th>网站</th>
+              <th>适合找什么</th>
+              <th>使用提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">Wikimedia Commons</a></td>
+              <td>城市、古迹、历史人物、地图、文物、公共领域和开放许可证图片。</td>
+              <td>图片许可各不相同，下载前看清署名、相同方式共享等要求。</td>
+            </tr>
+            <tr>
+              <td><a href="https://openverse.org/" target="_blank" rel="noreferrer">Openverse</a></td>
+              <td>跨站搜索 Creative Commons 或公有领域图片、音频。</td>
+              <td>Openverse 会提示许可证，但仍要点进原站核对。</td>
+            </tr>
+            <tr>
+              <td><a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash</a></td>
+              <td>高质量摄影、自然、城市、人物氛围图。</td>
+              <td>免费使用范围较宽，但注意商标、人物肖像、艺术品等第三方权利。</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels</a></td>
+              <td>照片、视频素材、课堂封面背景。</td>
+              <td>可免费使用和修改，但不要暗示人物或品牌背书。</td>
+            </tr>
+            <tr>
+              <td><a href="https://pixabay.com/" target="_blank" rel="noreferrer">Pixabay</a></td>
+              <td>照片、插画、矢量图、视频、音效。</td>
+              <td>免费素材较多，但也要注意商标、肖像、隐私等非版权限制。</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.metmuseum.org/hubs/open-access" target="_blank" rel="noreferrer">The Met Open Access</a></td>
+              <td>艺术品、古典纹样、历史图像、博物馆公开馆藏。</td>
+              <td>筛选 Open Access / Public Domain 图片，适合古典文学和艺术主题。</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.si.edu/openaccess" target="_blank" rel="noreferrer">Smithsonian Open Access</a></td>
+              <td>博物馆、历史、科学、自然、文化馆藏。</td>
+              <td>优先选择标注 CC0 的素材，可用于语文跨学科展示。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="warn">
+          不建议在 Slidev 页面中直接引用远程图片链接。更稳的做法是：下载图片 -> 放到 <code>public/images/</code> -> 页面使用 <code>/images/xxx.jpg</code>。这样课堂现场不依赖外网。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>图片资源检索提示词</h2>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>让 Codex 给出图片检索与替换清单</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>请根据当前 Slidev 语文演讲主题，生成一份图片素材清单。
+
+要求：
+1. 不要直接使用远程图片链接，也不要使用占位符、虚构图片、空图片或假来源。
+2. 必须从“免费图片资源与许可说明来源”中列出的资源网站检索并下载真实存在的图片，保存到 工作间文件夹/public/images/。
+3. 整套 Slidev 至少下载并使用 12 张真实网络图片；每张图片都必须出现在实际页面里，不能只写在清单里。
+4. 第一页封面必须使用官方模板/主题提供的动态首页能力，或创建 layouts/DynamicCover.vue 实现轻量动态封面；同时使用网络下载图片作为全屏背景，标题必须大而醒目，符合用户要求的语文主题和视觉风格。
+5. 第一页封面必须显示作者署名，例如“作者：{{姓名/班级/小组}}”；如果用户未提供作者，请保留明确可替换的作者文本。
+6. 每一页右下角必须显示页码，封面页也要显示，页码不得被背景图或正文遮挡。
+7. 请按页面列出“需要什么类型的图”“推荐搜索关键词”“实际来源网站”“已保存到 public/images/ 的文件名”。
+8. 图片要服务语文表达，尽可能用图片替代长文字，例如：
+   - 文本意象：月、江水、烟雨、孤舟、秋色、古城、书页、灯影
+   - 背景资料：作者画像、时代地图、古籍书影、文物纹样
+   - 结构辅助：路线图、时间线、人物关系图、意象关系图
+9. 请优先使用 Wikimedia Commons、Openverse、Unsplash、Pexels、Pixabay、The Met Open Access、Smithsonian Open Access。
+10. 每张图片都必须记录：本地路径、来源 URL、作者/机构、许可证、下载日期。
+11. 必须在 docs/image-sources.md 中加入以下“参考资源说明来源”，方便用户一次性拿到完整找图依据：
+   - Wikimedia Commons 复用说明：https://commons.wikimedia.org/wiki/Commons:First_steps/Reuse/en
+   - Openverse 文档：https://docs.openverse.org/api/reference/made_with_ov.html
+   - Unsplash License：https://unsplash.com/license
+   - Pexels License：https://www.pexels.com/license/
+   - Pixabay FAQ / Content License：https://pixabay.com/service/faq/
+   - The Met Open Access：https://www.metmuseum.org/hubs/open-access
+   - Smithsonian Open Access：https://www.si.edu/openaccess
+12. docs/image-sources.md 里要提供并填写素材记录表，列为：页面、用途、检索关键词、来源网站、文件名、本地路径、来源 URL、作者/机构、许可证、下载日期、备注。
+13. 每一条素材记录必须能对应到工作间文件夹中的真实文件；如果找不到合适图片，请报告缺口与原因，不要生成本地 SVG 占位图，也不要编造真实图片来源。</pre>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid" id="theme">
+      <article class="card half">
+        <h2>国内更稳的 Slidev 主题选择</h2>
+        <p>“国内能够加载”的关键不是主题名字，而是不要依赖远程字体、远程图片、远程脚本。建议使用本地 npm 已安装主题，并设置 <code>fonts.provider: none</code>。</p>
+        <table>
+          <thead>
+            <tr>
+              <th>主题</th>
+              <th>适合场景</th>
+              <th>建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>default</code></td><td>通用课程、清爽课堂、正式说明。</td><td>最稳，适合新手，样式再用 <code>styles/index.css</code> 自定义。</td></tr>
+            <tr><td><code>seriph</code></td><td>语文、诗词、文学赏析、书卷气表达。</td><td>适合标题和引用页，但要配置中文 serif 字体族。</td></tr>
+            <tr><td>本地自定义样式</td><td>古典、水墨、校园、答辩、项目汇报。</td><td>基于 default/seriph 改 CSS，不要临时拉远程主题。</td></tr>
+          </tbody>
+        </table>
+        <div class="hint">
+          如果网络不稳定，优先使用项目已有依赖：当前目录已有 <code>@slidev/theme-default</code> 和 <code>@slidev/theme-seriph</code>，更适合课堂现场。
+        </div>
+      </article>
+
+      <article class="card half">
+        <h2>中文友好 frontmatter 模板</h2>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>国内稳定配置片段</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>---
+theme: seriph
+title: "{{语文演讲标题}}"
+author: "{{姓名/班级/小组}}"
+htmlAttrs:
+  lang: zh-CN
+fonts:
+  provider: none
+  sans: '"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif'
+  serif: '"Noto Serif CJK SC", "Source Han Serif SC", "SimSun", "Songti SC", serif'
+  mono: '"JetBrains Mono", "Cascadia Code", "Consolas", "Noto Sans Mono CJK SC", monospace'
+highlighter: shiki
+lineNumbers: true
+transition: slide-left
+drawings:
+  enabled: true
+  persist: false
+exportFilename: "{{拼音或英文文件名}}"
+---
+
+请不要使用 Google Fonts、远程图片直链、远程 JS、远程 CSS。所有视觉资源都必须先从网络下载到 public/ 下再引用；封面必须使用官方模板/主题提供的动态首页能力，网络下载图片作为全屏背景，显示作者署名；整套演示至少使用 12 张真实网络图片；所有页面右下角必须显示页码。</pre>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid" id="structure">
+      <article class="card">
+        <h2>推荐目录结构：适合放入 page 文件夹管理</h2>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>可被打开Slidev.bat识别的项目结构</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>请把 Slidev 项目整理成一个工作间文件夹，并放入 ./page 下，便于启动器按文件夹管理。
+
+工作间文件夹命名规则：
+- 必须根据用户提示词内容自动命名。
+- 命名格式必须是 `NN-中文名称`，例如 `01-扬州诗词城市想象`。
+- `NN` 是两位递增序号；创建前必须扫描 ./page 下已有一级文件夹，读取所有 `NN-` 开头的编号，取最大编号后加 1。没有已编号文件夹时从 `01` 开始。
+- 中文名称要能看出主题，简短、可读，避免空格和特殊符号，不要使用 my-slidev、demo、test 这类空泛名字。
+- 示例：
+  - page/ 为空，“烟花三月下扬州：诗词中的城市想象” -> 01-扬州诗词城市想象
+  - 已有最大编号 01，“《故都的秋》景物描写赏析” -> 02-故都的秋景物赏析
+  - 已有最大编号 09，“鲁迅作品中的看客意象” -> 10-鲁迅看客意象
+
+page/
+└─ {{NN-中文名称}}/
+   ├─ slides.md
+   ├─ package.json
+   ├─ pages/
+   │  ├─ 01-cover.md
+   │  ├─ 02-lead-in.md
+   │  ├─ 03-text-evidence.md
+   │  ├─ 04-imagery.md
+   │  ├─ 05-emotion.md
+   │  ├─ 06-expression.md
+   │  ├─ 07-culture.md
+   │  ├─ 08-activity.md
+   │  ├─ 09-summary.md
+   │  └─ 10-qa.md
+   ├─ components/
+   ├─ layouts/
+   ├─ styles/
+   ├─ setup/
+   ├─ public/
+   │  ├─ images/
+   │  └─ logos/
+   ├─ snippets/
+   └─ docs/
+      ├─ README.md
+      └─ image-sources.md
+
+第一页必须使用官方模板/主题的动态首页或 layouts/DynamicCover.vue，不得为空白页；封面要有标题、作者署名、真实全屏背景图和右下角页码。slides.md 只做全局配置和 src: 引入；pages/ 写正文；components/ 和 layouts/ 放复用结构；public/ 放本地图片；docs/ 写新手说明。</pre>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid" id="scenes">
+      <article class="card">
+        <h2>专项增强提示词</h2>
+
+        <h3>1. 把“资料介绍”改成“语文赏析”</h3>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>语文性增强</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>请检查当前 Slidev 是否像“百科介绍”或“旅游攻略”。如果是，请把它改成更适合语文演讲的结构。
+
+修改方向：
+- 每页标题改成有观点的判断句或问题句。
+- 每个知识点必须对应文本证据、意象、情感或表达方法。
+- 删除纯景点清单、空泛赞美、没有文本依据的结论。
+- 增加 2 到 3 页“文本细读”页面：短句引用 + 白话解释 + 表达效果。
+- 增加 1 页“朗读/提问”课堂互动。
+- 讲者备注要提示停顿、朗读、提问和过渡，不要写成逐字稿。
+
+请直接修改文件，并报告改动了哪些页面。</pre>
+        </div>
+
+        <h3>2. 增强古典雅致视觉，但保持可读</h3>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>语文视觉增强</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>请使用 slidev-layouts、slidev-styling、slidev-themes 优化当前语文演讲 deck 的视觉。
+
+要求：
+- 风格为{{书卷气/水墨留白/宋韵/校园清爽}}。
+- 不要使用远程字体、远程图片、远程脚本。
+- 标题使用中文 serif 字体族，正文使用中文 sans 字体族。
+- 引用页要像“文本赏析卡片”，不要把原文铺满。
+- 每页留白充足，投影时能看清。
+- 所有可见文字必须限制在幻灯片可视区域内，不得出现溢出、裁切、重叠或展示不全。
+- 如果内容太多，必须拆页、缩短文案、改成图片/图表表达或移入讲者备注，不得用极小字号硬塞。
+- 卡片圆角不超过 8px，避免花哨装饰。
+- 图片只能使用真实存在且已从网络下载到工作间文件夹/public/images/ 的本地文件；不可生成占位图或编造图片来源，并同步更新 docs/image-sources.md 的来源记录。
+- 封面必须使用官方模板/主题提供的动态首页能力，或创建 layouts/DynamicCover.vue 实现轻量动态封面；不得出现空白封面、纯灰封面或只有角落小标题的封面。
+- 封面必须用网络下载的真实图片做全屏背景，标题足够大、醒目、清晰，并显示作者署名。
+- 每一页右下角必须有页码，封面页也必须有页码，页码不能遮挡正文或被背景吞掉。
+- 全 deck 至少使用 12 张真实网络图片，尽可能用图片替代说明性文字。
+- 优化后必须做截图级视觉 QA：导出 PNG 或用浏览器截图检查全页，不只看 Markdown 源码。
+- 重点检查底部内容裁切、页码遮挡、标题/卡片/图片重叠、正文被挤成竖排、图片黑边、错误页和缺页。
+- 如果发现图文赏析页放不下，请优先调整布局比例、图片高度、卡片密度和文案长度，必要时拆页；不要通过极小字号硬塞。
+- 如果发现页码在导出截图中全部停留在 `1 / 总页数`，请改用每页 layout 内的 PageNo 组件读取当前页上下文，例如使用 `useSlideContext()` 的 `$page` 和 `$nav.total`。
+- 如果 Mermaid/PlantUML 页面出现运行错误，请先移除节点里的 HTML 换行标签（如 `&lt;br/&gt;`）或改成表格/结构卡片，确保导出不出现 “An error occurred on this slide”。
+
+请集中修改 styles/index.css、layouts/、components/，不要在每一页散落大量重复样式。</pre>
+        </div>
+
+        <h3>3. 截图级检查与修复</h3>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>视觉 QA 与错误页修复</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>请对当前 Slidev 项目做截图级视觉检查，并直接修复发现的问题。不要只检查源码，也不要只报告问题。
+
+检查流程：
+1. 先运行 `npm run build`，确认没有构建错误。
+2. 如果环境允许，运行 `npm run export -- --format png --output ./image-check` 或用 dev server/浏览器截图导出全页 PNG。
+3. 检查截图数量是否等于 slides.md 的实际页面数；如果缺少页码文件，说明导出或页面渲染不完整。
+4. 逐张查看截图，记录具体页码和问题类型。
+
+必须检查的问题：
+- 是否有空白页、纯灰页、错误页或 “An error occurred on this slide”。
+- 是否有底部内容被裁切，尤其是四格分析卡、互动任务、总结页和页脚区域。
+- 是否有页码遮挡正文、被背景吞掉，或所有导出页都显示 `1 / 总页数`。
+- 是否有标题、正文、图片说明、卡片、图表、代码块重叠或超出 16:9 可视区域。
+- 是否有正文因为卡片太窄被挤成竖排，或字号小到不适合投影阅读。
+- 是否有 Mermaid/PlantUML 图表渲染失败、节点文字太长、标签被裁切。
+- 是否有图片黑边、严重裁切、构图不当、远程图片失效或与语文表达无关的旅游堆图。
+
+修复要求：
+- Mermaid/PlantUML 报错时，优先去掉节点中的 HTML 标签（例如 `&lt;br/&gt;`），或改成稳定的表格/结构化卡片。
+- 页码错误时，不要只改 CSS；请确认页码读取的是每页上下文。必要时新建 components/PageNo.vue，并在 layouts/ 内渲染，使用 `useSlideContext()` 的 `$page` 与 `$nav.total`。
+- 底部裁切时，优先降低 layout 图片高度、页面 padding、标题字号、引用卡和分析卡高度，或拆页/缩短文案；不得用极小字号硬塞。
+- 图文页拥挤时，调整 grid 比例、图片高度、卡片列数、卡片最小高度和行高；让正文、图像和页码都有安全区。
+- 图片黑边或构图差时，用 `object-fit`、`object-position`、局部裁切类修复；必要时替换为真实本地图片，并更新 docs/image-sources.md。
+- 修复后重新 build，并重新导出截图复查关键页。
+
+最后报告：
+- 检查了多少张截图
+- 发现并修复了哪些页
+- 修改了哪些文件
+- build/export 是否通过
+- 仍有哪些视觉或素材风险</pre>
+        </div>
+
+        <h3>4. 增强讲者备注与演讲节奏</h3>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>演讲备注增强</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>请使用 slidev-presenter-mode 和 slidev-click-animations 优化当前 deck 的演讲节奏。
+
+要求：
+- 给重点页添加讲者备注。
+- 备注只写提示词：本页讲什么、何处停顿、何处提问、何处朗读、如何过渡到下一页。
+- 不要把完整演讲稿放进备注。
+- 对复杂分析使用 v-clicks：先出文本证据，再出分析，再出结论。
+- 单页点击次数控制在 2 到 5 次。
+- 总时长按 {{演讲时长}} 分配，给每个章节建议用时。</pre>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid" id="check">
+      <article class="card half">
+        <h2>验收提示词</h2>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>语文演讲最终验收</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>请对当前 Slidev 项目做最终验收，不要改无关内容。
+
+请检查：
+1. 它是否适合语文演讲，而不是旅游攻略、百科介绍或资料堆砌。
+2. 是否有明确中心观点。
+3. 是否有文本证据、意象分析、情感线索、表达方法和课堂互动。
+4. 原文引用是否克制，是否有白话解释和表达效果分析。
+5. 讲者备注是否是提示词，而不是逐字稿。
+6. v-click / v-clicks 的出现顺序是否符合讲解逻辑。
+7. 每一页的标题、正文、图片说明、图表、代码块是否都没有超出演示画面；如果有溢出、裁切、重叠或展示不全，请直接拆页或重排。
+8. 第一页是否不是空白页：必须使用官方模板/主题的动态首页能力，或使用 layouts/DynamicCover.vue 实现轻量动态封面。
+9. 封面是否使用网络下载到本地的真实图片作为全屏背景，标题是否足够大、醒目、清晰并符合用户主题。
+10. 封面是否显示作者署名，例如“作者：姓名/班级/小组”。
+11. 每一页右下角是否都有页码，封面页是否也有页码，页码是否没有被背景图、正文或图表遮挡。
+12. 全 deck 是否至少使用 12 张真实网络图片；图片是否都已下载到 public/images/，是否无占位图、无空图、无虚构 URL、无远程直链。
+13. 是否尽可能用图片、图表、时间线、意象卡片代替长段文字。
+14. 图片是否来自本地 public/ 路径，是否在 docs/image-sources.md 中记录来源 URL、作者/机构、许可证和下载日期。
+15. theme、fonts.provider、中文字体配置是否适合国内课堂环境。
+16. 是否存在空白页或仅包含分隔符、样式引入、无可见内容的页面，例如 “--- / &lt;style src="./styles/index.css"&gt;&lt;/style&gt; / ---”；如果有，请删除该页或用 Slidev 支持的方式隐藏该页。
+17. slides.md 顶部 frontmatter 是否被 Slidev 当成第 1 页空白配置页：如果顶部全局配置后又单独写了 “--- / src: ./pages/01-cover.md / ---”，请把 `src: ./pages/01-cover.md` 合并进顶部 frontmatter，让全局配置页同时成为封面页。
+18. package.json 脚本、slides.md 入口、pages/ 拆分、components/、layouts/、styles/ 是否完整。
+19. 所有界面代码是否能正常运行：如果环境允许，请运行 build，并启动预览或 dev server 检查关键页面是否能正常渲染。
+20. 是否存在异常 HTML 代码出现在未要求的可见内容里，例如直接显示 `&lt;div&gt;`、`&lt;style&gt;`、`&lt;script&gt;`、`&lt;template&gt;`、`&lt;/section&gt;` 等源码片段；除非用户明确要求展示 HTML/代码教学，否则必须立即修复。
+21. 是否存在 Vue 组件未渲染、HTML 标签被当作正文显示、样式标签露出、控制台报错或构建报错；如果有，请先修复再交付。
+22. 是否已导出 PNG 或通过浏览器截图做截图级视觉检查；截图数量是否等于实际页面数，页码文件是否连续。
+23. 截图中是否存在底部裁切、页码遮挡、页码全部卡在 `1 / 总页数`、正文竖排、图片黑边、图表错误页、缺页或页面内容重叠；如果有，请直接修复后重新导出复查。
+24. Mermaid/PlantUML 页是否稳定渲染；如果使用了 HTML 换行标签（如 `&lt;br/&gt;`）导致错误，请改成稳定 Mermaid、表格或结构化卡片。
+25. 如果环境无法运行 build、预览或截图导出，请说明失败原因和下一步修复建议。
+
+最后输出：
+- 通过项
+- 不足项
+- 已修复内容
+- 截图级复查结果
+- 预览方式
+- 导出方式
+- 仍需替换或补充的素材</pre>
+        </div>
+      </article>
+
+      <article class="card half">
+        <h2>最短版新手提示词</h2>
+        <div class="prompt">
+          <div class="prompt-title">
+            <span>一段式语文演讲提示词</span>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <pre>我完全不了解 Slidev。请使用本地 Slidev skills，帮我把“{{主题}}”做成一个适合语文课堂/语文演讲的中文 Slidev 项目。
+
+要求：
+- 不要做成旅游攻略或百科介绍，要围绕中心观点、文本证据、意象分析、情感线索、表达方法和课堂互动组织。
+- 面向 {{受众}}，演讲 {{时长}}，约 {{页数}} 页。
+- 风格 {{书卷气/水墨留白/校园清爽}}，国内课堂可稳定加载，不依赖远程字体、远程图片、外部脚本。
+- 必须根据我的主题自动创建一个工作间文件夹，放在 ./page/ 下，命名格式为 `NN-中文名称`，例如 `01-扬州诗词城市想象`。
+- 创建前必须扫描 ./page/ 下已有一级文件夹，读取 `NN-` 开头的最大编号并递增；没有已编号文件夹时从 `01` 开始。
+- 生成完整项目，所有工程文件都放入这个工作间文件夹，入口是 工作间文件夹/slides.md，不要把工程文件散落在根目录。
+- 目录包含 pages/、components/、layouts/、styles/、setup/、public/images/、public/logos/、docs/、snippets/。
+- 使用中文友好 frontmatter：htmlAttrs.lang: zh-CN、fonts.provider: none、中文字体族、transition、drawings、exportFilename。
+- 给重点页加讲者备注，备注写讲解提示，不写逐字稿。
+- 使用 v-clicks 渐进展示复杂分析。
+- 所有页面必须保证文字、图片、图表、代码块不超出演示屏幕；如果内容太多，请拆页、缩短文案、改用图表/图片或放入讲者备注，不要硬塞。
+- 第一页封面不能是空白页、纯灰页、纯色页或只有角落小标题的页面；必须使用官方模板/主题提供的动态首页能力，或创建 layouts/DynamicCover.vue 实现轻量动态封面。
+- 第一页封面必须从网络免费图片资源下载真实图片作为全屏背景，标题要足够大、醒目、清晰，并符合我的主题和风格。
+- 第一页封面必须显示作者署名，例如“作者：{{姓名/班级/小组}}”；如果我没有提供作者，请保留明确可替换的作者文本。
+- 每一页右下角必须显示页码，封面页也要显示，页码不得被背景图、正文或图表遮挡。
+- 必须检查并清理空白页；如果发现只有分隔符、样式引入或无可见内容的页面，例如 “--- / &lt;style src="./styles/index.css"&gt;&lt;/style&gt; / ---”，请删除该页或用 Slidev 支持的方式隐藏该页，不要让它出现在演示中。
+- 必须检查 slides.md 顶部 frontmatter 是否单独生成第 1 页空白配置页；如果顶部配置后紧接单独的 “--- / src: ./pages/01-cover.md / ---”，请把 `src: ./pages/01-cover.md` 合并进顶部 frontmatter。
+- 完成后必须验证所有界面代码能否正常运行：优先运行 build，并在预览或 dev server 中打开关键页面检查渲染效果。
+- 禁止异常 HTML 代码出现在未要求的可见内容里，例如直接显示 `&lt;div&gt;`、`&lt;style&gt;`、`&lt;script&gt;`、`&lt;template&gt;` 等源码片段；如果存在 HTML 代码异常、组件未渲染或标签被当正文显示，必须立即修复。
+- 全 deck 图片不得少于 12 张，必须都是真实网络图片下载到 工作间文件夹/public/images/ 后再引用；不可使用占位符、空图、虚假图片、虚构来源或远程直链。
+- 尽可能使用图片、图表、时间线、意象卡片代替长段文字。
+- 图片从 Wikimedia Commons、Openverse、Unsplash、Pexels、Pixabay、The Met Open Access、Smithsonian Open Access 等免费图片资源与许可说明来源中获取，并创建 docs/image-sources.md，写入说明链接、素材记录表、本地路径、来源 URL、作者/机构、许可证和下载日期。
+- 完成后必须导出 PNG 或用浏览器截图做全页视觉检查：截图数量要等于目标页数，页码要连续，不能有缺页、空白页或错误页。
+- 逐张检查并修复：底部裁切、页码遮挡、页码全部显示 `1 / 总页数`、正文被挤成竖排、标题/卡片/图表重叠、图片黑边或构图不当。
+- 如果 Mermaid/PlantUML 页面报错或导出为错误页，请移除节点中的 HTML 标签（如 `&lt;br/&gt;`），或改成稳定表格/结构化卡片。
+- 如果页码导出错误，请用每页 layout 内的 PageNo 组件读取当前页上下文，例如使用 `useSlideContext()` 的 `$page` 与 `$nav.total`，不要只靠全局路由状态。
+- 完成后运行可行的验证，并告诉我如何预览、如何导出、哪些素材还要替换。</pre>
+        </div>
+        <div class="warn">
+          如果提示词要求导出 PDF 或 PPTX，最终是否成功还取决于本地 Playwright、浏览器和字体环境。失败时应保留可编辑项目，并报告具体错误。
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.prompt').forEach(function (block) {
+      var copyButton = block.querySelector('.copy');
+      var pre = block.querySelector('pre');
+      if (!copyButton || !pre) return;
+
+      var initialText = pre.textContent;
+      pre.setAttribute('contenteditable', 'true');
+      pre.setAttribute('role', 'textbox');
+      pre.setAttribute('aria-multiline', 'true');
+      pre.setAttribute('spellcheck', 'false');
+      pre.setAttribute('tabindex', '0');
+
+      var note = document.createElement('p');
+      note.className = 'edit-note';
+      note.textContent = '可直接编辑下方提示词；复制会使用当前编辑后的内容。';
+      block.insertBefore(note, pre);
+
+      var actions = document.createElement('span');
+      actions.className = 'prompt-actions';
+      copyButton.parentNode.insertBefore(actions, copyButton);
+      actions.appendChild(copyButton);
+
+      var resetButton = document.createElement('button');
+      resetButton.className = 'reset';
+      resetButton.type = 'button';
+      resetButton.textContent = '重置';
+      actions.appendChild(resetButton);
+
+      function flash(button, text) {
+        var old = button.innerText;
+        button.innerText = text;
+        setTimeout(function () { button.innerText = old; }, 1200);
+      }
+
+      copyButton.addEventListener('click', function () {
+        navigator.clipboard.writeText(pre.innerText).then(function () {
+          flash(copyButton, '已复制');
+        }).catch(function () {
+          flash(copyButton, '复制失败');
+        });
+      });
+
+      resetButton.addEventListener('click', function () {
+        pre.textContent = initialText;
+        flash(resetButton, '已重置');
+      });
+    });
+  </script>
+</body>
+</html>

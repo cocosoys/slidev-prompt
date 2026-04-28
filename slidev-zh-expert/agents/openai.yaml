@@ -1,0 +1,4 @@
+interface:
+  display_name: "Slidev 中文专家"
+  short_description: "系统掌握 Slidev 的创建、改稿、主题插件、导出部署与高级定制"
+  default_prompt: "使用 $slidev-zh-expert 帮我创建、改写或排查一个 Slidev 演示项目。"
